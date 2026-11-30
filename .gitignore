@@ -1,0 +1,9 @@
+# Originales que la página no usa (las versiones recortadas están en img/)
+img/[0-9].jpg
+img/logo-puesto.png
+img/Brand Resource Center Page Downloads/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
