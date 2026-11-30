@@ -2,6 +2,13 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
+<!-- Etiqueta de Google (Google Ads) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=AW-17972563034"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avícola Ronny | Pollo, gallina, pato, pavo y cuy en Chancay</title>
 <meta name="description" content="Negocio familiar en el Mercado de Abastos de Chancay desde 2004. Pollo, gallina, pato, pavo y cuy beneficiados, con cortes. Envíos a Chancay y Huaral. Pedidos por WhatsApp las 24 horas.">
@@ -863,6 +870,18 @@ body.con-barra .pie { padding-bottom: 120px; }
 
   document.querySelectorAll('[data-ir]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); irA($(a.dataset.ir)); });
+  });
+
+  // Conversiones de Google Ads: cada clic en WhatsApp o en un teléfono.
+  // Completar con 'AW-17972563034/etiqueta' de cada acción de conversión.
+  var CONVERSIONES = { whatsapp: '', llamada: '' };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    // defaultPrevented: el botón de pedido incompleto no abre WhatsApp, así que no cuenta
+    if (!a || e.defaultPrevented || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href');
+    var tipo = href.indexOf('https://wa.me/') === 0 ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'llamada' : '';
+    if (tipo && CONVERSIONES[tipo]) window.gtag('event', 'conversion', { send_to: CONVERSIONES[tipo] });
   });
 
   // Repetir el último pedido (solo se guarda en este dispositivo)
