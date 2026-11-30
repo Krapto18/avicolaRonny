@@ -872,16 +872,17 @@ body.con-barra .pie { padding-bottom: 120px; }
     a.addEventListener('click', function (e) { e.preventDefault(); irA($(a.dataset.ir)); });
   });
 
-  // Conversiones de Google Ads: cada clic en WhatsApp o en un teléfono.
-  // Completar con 'AW-17972563034/etiqueta' de cada acción de conversión.
-  var CONVERSIONES = { whatsapp: '', llamada: '' };
+  // Conversión de Google Ads "Enviar formulario de clientes potenciales":
+  // cuenta cada clic que abre WhatsApp o llama por teléfono.
+  var CONVERSION = 'AW-17972563034/i8F8CN_mhpkcENqY_vlC';
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
     // defaultPrevented: el botón de pedido incompleto no abre WhatsApp, así que no cuenta
     if (!a || e.defaultPrevented || typeof window.gtag !== 'function') return;
     var href = a.getAttribute('href');
-    var tipo = href.indexOf('https://wa.me/') === 0 ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'llamada' : '';
-    if (tipo && CONVERSIONES[tipo]) window.gtag('event', 'conversion', { send_to: CONVERSIONES[tipo] });
+    if (href.indexOf('https://wa.me/') === 0 || href.indexOf('tel:') === 0) {
+      window.gtag('event', 'conversion', { send_to: CONVERSION, value: 1.0, currency: 'PEN' });
+    }
   });
 
   // Repetir el último pedido (solo se guarda en este dispositivo)
