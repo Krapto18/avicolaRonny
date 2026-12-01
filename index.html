@@ -162,7 +162,11 @@ a[href^="tel:"] { white-space: nowrap; }
 .navidad .split { align-items: center; }
 .navidad__copy { display: flex; flex-direction: column; gap: 20px; }
 .navidad__eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--oro); }
+.navidad__fase { display: flex; flex-direction: column; gap: 20px; }
 .navidad__lead { font-size: 1.15rem; line-height: 1.6; color: #E4EEE8; max-width: 34rem; }
+.navidad__plazo { display: flex; align-items: flex-start; gap: 12px; max-width: 34rem; padding: 14px 16px; border-radius: 16px; background: rgba(242, 196, 109, 0.12); border: 1px solid rgba(242, 196, 109, 0.45); line-height: 1.5; color: #FFFFFF; }
+.navidad__plazo .ico { color: var(--oro); }
+.navidad__plazo b { color: #FFE3AE; }
 .navidad__lista { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .navidad__lista li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; color: #E4EEE8; }
 .navidad__lista .ico { color: var(--oro); margin-top: 2px; }
@@ -437,7 +441,8 @@ body.con-barra .pie { padding-bottom: 120px; }
 <section id="inicio" class="hero">
 <div class="wrap split">
 <div class="hero__copy">
-<a class="aviso-temporada" href="#navidad" data-temporada><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad: separa tu pavo<svg class="ico ico--sm" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+<a class="aviso-temporada" href="#navidad" data-temporada data-fase="separar"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad: separa tu pavo hasta el 23<svg class="ico ico--sm" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+<a class="aviso-temporada" href="#navidad" data-temporada data-fase="mercado" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Hoy 24: compra tu pavo en el mercado<svg class="ico ico--sm" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
 <p class="eyebrow">Negocio familiar · Chancay</p>
 <h1 class="h1">Pollo, gallina, pato, pavo y cuy, listos para tu cocina.</h1>
 <p class="hero__lead">Desde 2004 en el Mercado de Chancay. Enteros o en cortes, te lo dejamos listo para cocinar. Atendemos a restaurantes, mercados y hogares.</p>
@@ -462,17 +467,28 @@ body.con-barra .pie { padding-bottom: 120px; }
 <section id="navidad" class="navidad" aria-labelledby="navidad-h" data-temporada>
 <div class="wrap split">
 <div class="navidad__copy reveal">
-<p class="eyebrow navidad__eyebrow"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad y Año Nuevo</p>
+<p class="eyebrow navidad__eyebrow"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad</p>
+<div class="navidad__fase" data-fase="separar">
 <h2 id="navidad-h" class="h2">Separa tu pavo con tiempo</h2>
 <p class="navidad__lead">Pavo entero, beneficiado y limpio, listo para el horno. Dinos el peso aproximado y el día que lo necesitas, y te lo guardamos.</p>
+<p class="navidad__plazo"><svg class="ico" aria-hidden="true"><use href="#i-reloj"></use></svg><span><b>Separa hasta el 23 de diciembre.</b> El 24 puedes comprarlo directo en el mercado.</span></p>
 <ul class="navidad__lista">
 <li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Te lo llevamos a Chancay o Huaral, o lo recoges en el mercado.</li>
 <li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Te confirmamos el precio por WhatsApp.</li>
 <li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Pagas con Yape, Plin o transferencia.</li>
 </ul>
 <div class="btns">
-<a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20separar%20un%20pavo%20para%20las%20fiestas%20(desde%20la%20web).%0APeso%20aproximado%20y%20d%C3%ADa%20que%20lo%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Separar mi pavo por WhatsApp</a>
+<a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20separar%20un%20pavo%20para%20Navidad%20(desde%20la%20web).%0APeso%20aproximado%20y%20d%C3%ADa%20que%20lo%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Separar mi pavo por WhatsApp</a>
 <a class="btn btn--ghost" href="#producto-pavo">Pedir con otros productos</a>
+</div>
+</div>
+<div class="navidad__fase" data-fase="mercado" hidden>
+<h2 id="navidad-h-mercado" class="h2">Hoy 24 te esperamos en el mercado</h2>
+<p class="navidad__lead">Las separaciones cerraron el 23. Hoy compra tu pavo directo en los puestos 40-41 del Mercado de Abastos de Chancay.</p>
+<div class="btns">
+<a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mercado+de+Abastos+de+Chancay" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a>
+<a class="btn btn--ghost" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20%C2%BFtodav%C3%ADa%20tienen%20pavo%20hoy%2024%3F%20(desde%20la%20web)" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Preguntar por WhatsApp</a>
+</div>
 </div>
 </div>
 <div class="navidad__media reveal">
@@ -482,7 +498,10 @@ body.con-barra .pie { padding-bottom: 120px; }
 </div>
 </section>
 <script>
-// Temporada navideña: se muestra sola del 20 de noviembre al 31 de diciembre (hora de Lima)
+// Temporada navideña, con la fecha de Lima:
+//   20 nov. – 23 dic.: separar el pavo por WhatsApp
+//   24 dic.: las separaciones cerraron, se compra en el mercado
+//   el resto del año: oculto
 (function () {
   var md;
   try {
@@ -491,7 +510,12 @@ body.con-barra .pie { padding-bottom: 120px; }
       .formatToParts(new Date()).forEach(function (x) { f[x.type] = +x.value; });
     md = f.month * 100 + f.day;
   } catch (e) { var d = new Date(); md = (d.getMonth() + 1) * 100 + d.getDate(); }
-  if (md < 1120) document.querySelectorAll('[data-temporada]').forEach(function (el) { el.hidden = true; });
+  var fase = md >= 1120 && md <= 1223 ? 'separar' : md === 1224 ? 'mercado' : '';
+  var sec = document.getElementById('navidad');
+  sec.setAttribute('data-fase-actual', fase);
+  document.querySelectorAll('[data-temporada]').forEach(function (el) { el.hidden = !fase || (!!el.dataset.fase && el.dataset.fase !== fase); });
+  sec.querySelectorAll('[data-fase]').forEach(function (el) { el.hidden = el.dataset.fase !== fase; });
+  if (fase === 'mercado') sec.setAttribute('aria-labelledby', 'navidad-h-mercado');
 })();
 </script>
 
@@ -788,7 +812,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   var ICO = function (id) { return '<svg class="ico ico--sm" aria-hidden="true"><use href="#' + id + '"></use></svg>'; };
 
   var btn = $('btn-enviar'), hint = $('hint-pedido'), estado = $('estado-pedido'), dir = $('f-dir');
-  if (!$('navidad').hidden) $('f-detalle').placeholder = 'Ej.: pollo entero cortado en 8, o pavo para el 24 en la mañana';
+  if ($('navidad').getAttribute('data-fase-actual') === 'separar') $('f-detalle').placeholder = 'Ej.: pollo entero cortado en 8, o pavo para el 24 en la mañana';
   var barra = $('barra'), flotante = $('wa-float'), resumen = $('resumen');
   var intento = false, pedidoVisible = false, ctasVisibles = false;
 
