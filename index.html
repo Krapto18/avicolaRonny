@@ -49,6 +49,8 @@
   --error: #B3261E;
   --wa: #25D366;
   --wa-ink: #111B21;
+  --pino: #1D4434;
+  --oro: #F2C46D;
   --display: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif;
   --gutter: 24px;
   --header-h: 72px;
@@ -151,6 +153,22 @@ a[href^="tel:"] { white-space: nowrap; }
 .hero__badge img { width: 52px; height: 52px; display: block; }
 .hero__badge b { display: block; font-size: 1rem; }
 .hero__badge span { font-size: 0.85rem; color: var(--muted); }
+
+/* Temporada navideña (se muestra sola del 20 nov. al 31 dic.) */
+.aviso-temporada { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(242, 196, 109, 0.12); border: 1px solid rgba(242, 196, 109, 0.5); color: #FFE3AE; font-weight: 600; font-size: 0.95rem; line-height: 1.3; text-decoration: none; }
+.aviso-temporada:hover { background: rgba(242, 196, 109, 0.2); }
+.aviso-temporada .ico { color: var(--oro); }
+.navidad { color: #FFFFFF; padding: 88px var(--gutter); background: radial-gradient(760px 420px at 8% 0%, rgba(242, 196, 109, 0.16), transparent 65%), var(--pino); }
+.navidad .split { align-items: center; }
+.navidad__copy { display: flex; flex-direction: column; gap: 20px; }
+.navidad__eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--oro); }
+.navidad__lead { font-size: 1.15rem; line-height: 1.6; color: #E4EEE8; max-width: 34rem; }
+.navidad__lista { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.navidad__lista li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; color: #E4EEE8; }
+.navidad__lista .ico { color: var(--oro); margin-top: 2px; }
+.navidad .btns { margin-top: 4px; }
+.navidad .btn--wa { width: auto; }
+.navidad__media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); }
 
 /* Cómo pedir */
 .pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
@@ -319,6 +337,11 @@ body.con-barra .pie { padding-bottom: 120px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
   .hero { padding-top: 40px; padding-bottom: 88px; }
   .hero__ctas .btn { flex: 1 1 100%; }
+  .navidad { padding-top: 56px; padding-bottom: 64px; }
+  .navidad .split { gap: 28px; }
+  .navidad__media { order: -1; }
+  .navidad__media img { aspect-ratio: 16 / 9; border-radius: 22px; }
+  .navidad .btns .btn { flex: 1 1 100%; }
   .top__logo img { height: 40px; }
   .section-head { margin-bottom: 28px; }
   .order__col { padding: 20px; }
@@ -366,6 +389,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <symbol id="i-camion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 <symbol id="i-pago" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
 <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 </svg>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -407,6 +431,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <section id="inicio" class="hero">
 <div class="wrap split">
 <div class="hero__copy">
+<a class="aviso-temporada" href="#navidad" data-temporada><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad: separa tu pavo<svg class="ico ico--sm" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
 <p class="eyebrow">Negocio familiar · Chancay</p>
 <h1 class="h1">Pollo, gallina, pato, pavo y cuy, listos para tu cocina.</h1>
 <p class="hero__lead">Desde 2004 en el Mercado de Chancay. Enteros o en cortes, te lo dejamos listo para cocinar. Atendemos a restaurantes, mercados y hogares.</p>
@@ -427,6 +452,39 @@ body.con-barra .pie { padding-bottom: 120px; }
 </div>
 </div>
 </section>
+
+<section id="navidad" class="navidad" aria-labelledby="navidad-h" data-temporada>
+<div class="wrap split">
+<div class="navidad__copy reveal">
+<p class="eyebrow navidad__eyebrow"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-estrella"></use></svg>Navidad y Año Nuevo</p>
+<h2 id="navidad-h" class="h2">Separa tu pavo con tiempo</h2>
+<p class="navidad__lead">Pavo entero, beneficiado y limpio, listo para el horno. Dinos el peso aproximado y el día que lo necesitas, y te lo guardamos.</p>
+<ul class="navidad__lista">
+<li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Te lo llevamos a Chancay o Huaral, o lo recoges en el mercado.</li>
+<li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Te confirmamos el precio por WhatsApp.</li>
+<li><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Pagas con Yape, Plin o transferencia.</li>
+</ul>
+<div class="btns">
+<a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20separar%20un%20pavo%20para%20las%20fiestas%20(desde%20la%20web).%0APeso%20aproximado%20y%20d%C3%ADa%20que%20lo%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Separar mi pavo por WhatsApp</a>
+<a class="btn btn--ghost" href="#producto-pavo">Pedir con otros productos</a>
+</div>
+</div>
+<div class="navidad__media reveal"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado, listo para hornear" width="720" height="480" loading="lazy" decoding="async"></div>
+</div>
+</section>
+<script>
+// Temporada navideña: se muestra sola del 20 de noviembre al 31 de diciembre (hora de Lima)
+(function () {
+  var md;
+  try {
+    var f = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Lima', month: 'numeric', day: 'numeric' })
+      .formatToParts(new Date()).forEach(function (x) { f[x.type] = +x.value; });
+    md = f.month * 100 + f.day;
+  } catch (e) { var d = new Date(); md = (d.getMonth() + 1) * 100 + d.getDate(); }
+  if (md < 1120) document.querySelectorAll('[data-temporada]').forEach(function (el) { el.hidden = true; });
+})();
+</script>
 
 <section id="como-pedir" class="section">
 <div class="wrap">
@@ -482,7 +540,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <div class="card__pie"><label for="q-pato">Cantidad<span class="sr"> de pato en kilos</span></label><div class="stepper"><button type="button" class="stepper__btn" data-k="pato" data-dir="-1" aria-label="Quitar medio kilo de pato" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-pato" data-k="pato" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="pato" data-dir="1" aria-label="Agregar medio kilo de pato"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </div>
 </article>
-<article class="card reveal" data-item="pavo">
+<article id="producto-pavo" class="card reveal" data-item="pavo">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
 <div class="ph card__foto"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado sobre hielo" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
@@ -721,8 +779,9 @@ body.con-barra .pie { padding-bottom: 120px; }
   var ICO = function (id) { return '<svg class="ico ico--sm" aria-hidden="true"><use href="#' + id + '"></use></svg>'; };
 
   var btn = $('btn-enviar'), hint = $('hint-pedido'), estado = $('estado-pedido'), dir = $('f-dir');
+  if (!$('navidad').hidden) $('f-detalle').placeholder = 'Ej.: pollo entero cortado en 8, o pavo para el 24 en la mañana';
   var barra = $('barra'), flotante = $('wa-float'), resumen = $('resumen');
-  var intento = false, pedidoVisible = false, heroVisible = false;
+  var intento = false, pedidoVisible = false, ctasVisibles = false;
 
   function prod(k) { return P.filter(function (p) { return p.k === k; })[0]; }
   function fmt(n) { return String(Math.round(n * 100) / 100); }
@@ -804,7 +863,7 @@ body.con-barra .pie { padding-bottom: 120px; }
       $('barra-n').innerHTML = '<span class="sr">Tu pedido: </span>' + lista.length + (lista.length === 1 ? ' producto' : ' productos');
       $('barra-det').textContent = lista.map(linea).join(' · ');
     }
-    flotante.classList.toggle('is-oculto', heroVisible || pedidoVisible || lista.length > 0);
+    flotante.classList.toggle('is-oculto', ctasVisibles || pedidoVisible || lista.length > 0);
   }
 
   function actualizar() {
@@ -965,7 +1024,14 @@ body.con-barra .pie { padding-bottom: 120px; }
 
     // Barra del pedido y botón flotante: se esconden sobre la sección del pedido
     new IntersectionObserver(function (es) { pedidoVisible = es[0].isIntersecting; pintarBarra(); }).observe($('pedido'));
-    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; pintarBarra(); }).observe(document.querySelector('.hero__ctas'));
+    // El botón flotante también se esconde mientras se ven otros botones de WhatsApp (portada y Navidad)
+    var vistos = new Set();
+    var ctaObs = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) vistos.add(en.target); else vistos.delete(en.target); });
+      ctasVisibles = vistos.size > 0;
+      pintarBarra();
+    });
+    document.querySelectorAll('.hero__ctas, #navidad .btns').forEach(function (el) { ctaObs.observe(el); });
   }
 
   actualizar();
