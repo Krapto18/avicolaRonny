@@ -168,7 +168,12 @@ a[href^="tel:"] { white-space: nowrap; }
 .navidad__lista .ico { color: var(--oro); margin-top: 2px; }
 .navidad .btns { margin-top: 4px; }
 .navidad .btn--wa { width: auto; }
-.navidad__media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); }
+.navidad__media { position: relative; }
+.navidad__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); }
+.navidad__real { position: absolute; left: 20px; bottom: -24px; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 18px; background: #FFFFFF; color: var(--ink); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+.navidad__real img { width: 76px; height: 56px; object-fit: cover; border-radius: 12px; display: block; }
+.navidad__real b { display: block; font-size: 1rem; }
+.navidad__real span { font-size: 0.85rem; color: var(--muted); }
 
 /* Cómo pedir */
 .pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
@@ -340,7 +345,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   .navidad { padding-top: 56px; padding-bottom: 64px; }
   .navidad .split { gap: 28px; }
   .navidad__media { order: -1; }
-  .navidad__media img { aspect-ratio: 16 / 9; border-radius: 22px; }
+  .navidad__foto { aspect-ratio: 16 / 9; border-radius: 22px; }
   .navidad .btns .btn { flex: 1 1 100%; }
   .top__logo img { height: 40px; }
   .section-head { margin-bottom: 28px; }
@@ -357,6 +362,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   .corte .card__badge { display: none !important; }
   .hero { padding-bottom: 56px; }
   .hero__badge { position: relative; left: auto; bottom: auto; width: fit-content; max-width: calc(100% - 24px); margin: -22px 12px 0; }
+  .navidad__real { position: relative; left: auto; bottom: auto; width: fit-content; max-width: calc(100% - 24px); margin: -22px 12px 0; }
 }
 @media (max-width: 380px) {
   .corte__foto { width: 96px; }
@@ -469,7 +475,10 @@ body.con-barra .pie { padding-bottom: 120px; }
 <a class="btn btn--ghost" href="#producto-pavo">Pedir con otros productos</a>
 </div>
 </div>
-<div class="navidad__media reveal"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado, listo para hornear" width="720" height="480" loading="lazy" decoding="async"></div>
+<div class="navidad__media reveal">
+<img class="navidad__foto" src="img/navidad/pavo-navideno-1200.webp" srcset="img/navidad/pavo-navideno-720.webp 720w, img/navidad/pavo-navideno-1200.webp 1200w" sizes="(min-width: 1248px) 572px, (min-width: 784px) 46vw, 100vw" alt="" width="1200" height="670" loading="lazy" decoding="async">
+<div class="navidad__real"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado sobre hielo" width="720" height="480" loading="lazy" decoding="async"><div><b>Así lo recibes</b><span>Beneficiado y limpio</span></div></div>
+</div>
 </div>
 </section>
 <script>
