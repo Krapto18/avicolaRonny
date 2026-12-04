@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Avícola Ronny", "description": "Negocio familiar formal desde 2011 en el Mercado Municipal de Abastos de Chancay. Pato, pollo, gallina, pavo y cuy frescos, trozados y limpios. Atendemos a restaurantes, concesionarias, proveedurías y hogares. Envíos a Chancay y Huaral.", "telephone": ["+51924046986", "+51924046976"], "address": {"@type": "PostalAddress", "streetAddress": "Puestos 40-41, Mercado Municipal de Abastos de Chancay, C. Almte. Miguel Grau 102", "addressLocality": "Chancay", "addressRegion": "Lima", "postalCode": "15131", "addressCountry": "PE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "04:00", "closes": "15:00"}], "areaServed": ["Chancay", "Huaral"], "paymentAccepted": "Yape, Plin, Transferencia", "foundingDate": "2011", "url": "https://avicolaronny.com/", "logo": "https://avicolaronny.com/img/logo-ronny.png", "image": "https://avicolaronny.com/img/og-avicola-ronny.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Avícola Ronny", "description": "Negocio familiar formal desde 2011 en el Mercado Municipal de Abastos de Chancay. Pato, pollo, gallina, pavo y cuy frescos, trozados y limpios. Atendemos a restaurantes, concesionarias, proveedurías y hogares. Envíos a Chancay y Huaral.", "telephone": ["+51924046986", "+51924046976"], "address": {"@type": "PostalAddress", "streetAddress": "Puestos 40-41, Mercado Municipal de Abastos de Chancay, C. Almte. Miguel Grau 102", "addressLocality": "Chancay", "addressRegion": "Lima", "postalCode": "15131", "addressCountry": "PE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "04:00", "closes": "17:00"}], "areaServed": ["Chancay", "Huaral"], "paymentAccepted": "Yape, Plin, Transferencia", "foundingDate": "2011", "url": "https://avicolaronny.com/", "logo": "https://avicolaronny.com/img/logo-ronny.png", "image": "https://avicolaronny.com/img/og-avicola-ronny.jpg"}</script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
@@ -783,7 +783,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <h2 class="h2">Visítanos o escríbenos</h2>
 <div class="dato"><span class="dato__k">Dirección</span><span class="dato__v">Puestos 40-41, Mercado Municipal de Abastos de Chancay<small>C. Almte. Miguel Grau 102, Chancay</small></span></div>
 <div class="dato"><span class="dato__k">Teléfono / WhatsApp</span><span class="dato__v dato__tels"><span><a href="tel:+51924046986">924 046 986</a> · pedidos y administración</span><span><a href="tel:+51924046976">924 046 976</a> · Sr. Arturo, en el mercado</span></span></div>
-<div class="dato"><span class="dato__k">Horario</span><span class="dato__v">Pedidos por WhatsApp: las 24 horas<br>Envíos: de 4:00&nbsp;a.&nbsp;m. a 8:00&nbsp;p.&nbsp;m.<br>Puesto en el mercado: de 4:00&nbsp;a.&nbsp;m. a 3:00&nbsp;p.&nbsp;m.<br>Todos los días</span></div>
+<div class="dato"><span class="dato__k">Horario</span><span class="dato__v">Pedidos por WhatsApp: las 24 horas<br>Envíos: de 4:00&nbsp;a.&nbsp;m. a 8:00&nbsp;p.&nbsp;m.<br>Puesto en el mercado: de 4:00&nbsp;a.&nbsp;m. a 5:00&nbsp;p.&nbsp;m.<br>Todos los días</span></div>
 <p class="estado-chip" data-estado hidden><span class="estado-chip__dot"></span><span class="estado-chip__txt"></span></p>
 <div class="dato"><span class="dato__k">Medios de pago</span><span class="dato__v">Yape · Plin · Transferencia</span></div>
 <div class="btns">
@@ -896,8 +896,8 @@ body.con-barra .pie { padding-bottom: 120px; }
         .formatToParts(new Date()).forEach(function (x) { if (x.type === 'hour') h = +x.value % 24; if (x.type === 'minute') m = +x.value; });
       t = h * 60 + m;
     } catch (e) { return; }
-    var e = t >= 240 && t < 900 ? ['abierto', 'Abierto ahora · el puesto atiende hasta las 3:00 p. m.']
-      : t >= 900 && t < 1200 ? ['envios', 'Envíos hasta las 8:00 p. m. · el puesto ya cerró']
+    var e = t >= 240 && t < 1020 ? ['abierto', 'Abierto ahora · el puesto atiende hasta las 5:00 p. m.']
+      : t >= 1020 && t < 1200 ? ['envios', 'Envíos hasta las 8:00 p. m. · el puesto ya cerró']
       : ['cerrado', 'Recibimos tu pedido ahora · despachamos desde las 4:00 a. m.'];
     document.querySelectorAll('[data-estado]').forEach(function (el) {
       el.setAttribute('data-estado', e[0]);
