@@ -187,11 +187,13 @@ a[href^="tel:"] { white-space: nowrap; }
 .plato__body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 22px; }
 .plato h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
 .plato p { line-height: 1.5; color: var(--muted); }
-.compromisos__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: 32px; }
+.compromisos__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+.compromisos__cta p { line-height: 1.5; color: var(--muted); }
 .compromisos .btn--wa { width: auto; }
-.compromisos__negocio { flex: 1 1 340px; max-width: 38rem; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.compromisos__negocio p { line-height: 1.6; color: var(--muted); }
-.compromisos__negocio b { color: var(--ink); }
+.negocio { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; padding: 24px 28px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; }
+.negocio__txt { flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; }
+.negocio__txt h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.negocio__txt p { line-height: 1.5; color: var(--muted); }
 
 /* Cómo pedir */
 .pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
@@ -366,8 +368,9 @@ body.con-barra .pie { padding-bottom: 120px; }
   .navidad__media { order: -1; }
   .navidad__foto { aspect-ratio: 16 / 9; border-radius: 22px; }
   .navidad .btns .btn { flex: 1 1 100%; }
-  .compromisos__pie .btns { flex: 1 1 100%; }
-  .compromisos__pie .btns .btn { flex: 1 1 100%; }
+  .compromisos__cta .btn { flex: 1 1 100%; }
+  .negocio { padding: 20px; }
+  .negocio .btn { flex: 1 1 100%; }
   .top__logo img { height: 40px; }
   .section-head { margin-bottom: 28px; }
   .order__col { padding: 20px; }
@@ -417,6 +420,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <symbol id="i-pago" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
 <symbol id="i-estrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-tienda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0a3 3 0 0 1-6 0a3 3 0 0 1-6 0z"/><path d="M5 13.5V20h14v-6.5"/><path d="M10 20v-4h4v4"/></symbol>
 <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 </svg>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -674,9 +678,14 @@ body.con-barra .pie { padding-bottom: 120px; }
 <li class="plato reveal"><img src="img/productos/cuy.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Cuy chactado</h3><p>Cuy beneficiado y limpio, listo para chactar.</p></div></li>
 <li class="plato reveal"><img src="img/cortes/pierna.webp" alt="" width="600" height="450" loading="lazy" decoding="async"><div class="plato__body"><h3>Parrillita</h3><p>Pierna, encuentro y alitas de pollo para la parrilla.</p></div></li>
 </ul>
-<div class="compromisos__pie reveal">
-<div class="btns"><a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20tengo%20un%20compromiso%20y%20quiero%20cotizar%20(desde%20la%20web).%0APlato%2C%20n%C3%BAmero%20de%20personas%20y%20fecha%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar mi compromiso</a></div>
-<div class="compromisos__negocio"><p><b>¿Tienes restaurante, concesionaria o proveeduría?</b> Te abastecemos con pedidos a la medida de tu negocio.</p><a class="btn btn--outline btn--sm" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20cotizar%20para%20mi%20negocio%20(desde%20la%20web).%0ANegocio%20y%20productos%20que%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar para mi negocio</a></div>
+<div class="compromisos__cta reveal">
+<a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20tengo%20un%20compromiso%20y%20quiero%20cotizar%20(desde%20la%20web).%0APlato%2C%20n%C3%BAmero%20de%20personas%20y%20fecha%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar mi compromiso</a>
+<p>Dinos el plato, para cuántas personas y la fecha.</p>
+</div>
+<div class="negocio reveal">
+<div class="feat__icon"><svg class="ico" aria-hidden="true"><use href="#i-tienda"></use></svg></div>
+<div class="negocio__txt"><h3>¿Tienes restaurante, concesionaria o proveeduría?</h3><p>Te abastecemos con pedidos a la medida de tu negocio.</p></div>
+<a class="btn btn--outline" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20cotizar%20para%20mi%20negocio%20(desde%20la%20web).%0ANegocio%20y%20productos%20que%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar para mi negocio</a>
 </div>
 </div>
 </section>
@@ -1103,7 +1112,7 @@ body.con-barra .pie { padding-bottom: 120px; }
       ctasVisibles = vistos.size > 0;
       pintarBarra();
     });
-    document.querySelectorAll('.hero__ctas, #navidad .btns, .compromisos__pie').forEach(function (el) { ctaObs.observe(el); });
+    document.querySelectorAll('.hero__ctas, #navidad .btns, .compromisos__cta, .negocio').forEach(function (el) { ctaObs.observe(el); });
   }
 
   actualizar();
