@@ -479,7 +479,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </ul>
 </div>
 <div class="hero__media">
-<div class="ph hero__foto"><img src="img/portada-puesto.webp" alt="El puesto de Avícola Ronny en el Mercado de Chancay, con su letrero y el equipo atendiendo" width="1120" height="840" fetchpriority="high"></div>
+<div class="ph hero__foto"><img src="img/portada-puesto.webp" srcset="img/portada-puesto-800.webp 800w, img/portada-puesto.webp 1120w" sizes="(min-width: 1248px) 572px, (min-width: 784px) 46vw, 100vw" alt="El puesto de Avícola Ronny en el Mercado de Chancay, con su letrero naranja y clientes comprando" width="1120" height="840" fetchpriority="high"></div>
 <div class="hero__badge"><img src="img/logo-puesto-circulo.png" alt="" width="52" height="52"><div><b>Puestos 40-41</b><span>Mercado de Abastos de Chancay</span></div></div>
 </div>
 </div>
@@ -563,7 +563,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <div class="cards">
 <article class="card reveal" data-item="pato">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<div class="ph card__foto"><img src="img/productos/pato.webp" alt="Patos beneficiados sobre hielo" width="720" height="480" loading="lazy" decoding="async"></div>
+<div class="ph card__foto"><img src="img/productos/pato.webp" alt="Pato entero beneficiado, en bandeja con perejil" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
 <p class="card__sello">Nuestro emblema</p>
 <h3>Pato</h3>
@@ -575,7 +575,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </article>
 <article class="card reveal" data-item="pollo">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<div class="ph card__foto"><img src="img/productos/pollo.webp" alt="Pollos enteros y presas de pollo sobre hielo" width="720" height="480" loading="lazy" decoding="async"></div>
+<div class="ph card__foto"><img src="img/productos/pollo.webp" alt="Pollo entero beneficiado, en bandeja con perejil" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
 <h3>Pollo</h3>
 <p>Beneficiado y limpio. Pídelo entero aquí o por cortes.</p>
@@ -586,7 +586,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </article>
 <article class="card reveal" data-item="gallina">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<div class="ph card__foto"><img src="img/productos/gallina.webp" alt="Gallinas coloradas beneficiadas sobre hielo" width="720" height="480" loading="lazy" decoding="async"></div>
+<div class="ph card__foto"><img src="img/productos/gallina.webp" alt="Gallina colorada entera, beneficiada, en bandeja con perejil" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
 <h3>Gallina</h3>
 <p>Gallina colorada, beneficiada y lista para la olla.</p>
@@ -608,7 +608,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </article>
 <article class="card reveal" data-item="cuy">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<div class="ph card__foto"><img src="img/productos/cuy.webp" alt="Cuyes beneficiados en una bandeja" width="720" height="480" loading="lazy" decoding="async"></div>
+<div class="ph card__foto"><img src="img/productos/cuy.webp" alt="Tres cuyes beneficiados en bandeja con perejil" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
 <h3>Cuy</h3>
 <p>Beneficiado y listo para cocinar.</p>
@@ -633,28 +633,38 @@ body.con-barra .pie { padding-bottom: 120px; }
 <ul class="cortes__grid">
 <li class="corte reveal" data-item="pechuga">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<img class="corte__foto" src="img/cortes/pechuga.webp" alt="Pechugas de pollo sobre hielo" width="600" height="450" loading="lazy" decoding="async">
+<img class="corte__foto" src="img/cortes/pechuga.webp" alt="Pechugas de pollo enteras, con piel, en bandeja" width="600" height="450" loading="lazy" decoding="async">
 <div class="corte__pie"><h4><label for="q-pechuga">Pechuga<span class="sr">, en kilos</span></label></h4><div class="stepper"><button type="button" class="stepper__btn" data-k="pechuga" data-dir="-1" aria-label="Quitar medio kilo de pechuga" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-pechuga" data-k="pechuga" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="pechuga" data-dir="1" aria-label="Agregar medio kilo de pechuga"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </li>
 <li class="corte reveal" data-item="filete">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<img class="corte__foto" src="img/cortes/filete.webp" alt="Filetes de pechuga de pollo sobre hielo" width="600" height="450" loading="lazy" decoding="async">
+<img class="corte__foto" src="img/cortes/filete.webp" alt="Filetes de pechuga de pollo sin piel ni hueso, en bandeja" width="600" height="450" loading="lazy" decoding="async">
 <div class="corte__pie"><h4><label for="q-filete">Filete de pechuga<span class="sr">, en kilos</span></label></h4><div class="stepper"><button type="button" class="stepper__btn" data-k="filete" data-dir="-1" aria-label="Quitar medio kilo de filete de pechuga" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-filete" data-k="filete" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="filete" data-dir="1" aria-label="Agregar medio kilo de filete de pechuga"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
+</li>
+<li class="corte reveal" data-item="milanesa">
+<span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
+<img class="corte__foto" src="img/cortes/milanesa.webp" alt="Milanesas de pollo apanadas, en bandeja" width="600" height="450" loading="lazy" decoding="async">
+<div class="corte__pie"><div><h4><label for="q-milanesa">Milanesa<span class="sr">, en kilos</span></label></h4><p class="corte__desc">Filete apanado, listo para freír</p></div><div class="stepper"><button type="button" class="stepper__btn" data-k="milanesa" data-dir="-1" aria-label="Quitar medio kilo de milanesa" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-milanesa" data-k="milanesa" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="milanesa" data-dir="1" aria-label="Agregar medio kilo de milanesa"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </li>
 <li class="corte reveal" data-item="pierna">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<img class="corte__foto" src="img/cortes/pierna.webp" alt="Piernas y encuentros de pollo sobre hielo" width="600" height="450" loading="lazy" decoding="async">
+<img class="corte__foto" src="img/cortes/pierna.webp" alt="Piernas con encuentro de pollo, en bandeja" width="600" height="450" loading="lazy" decoding="async">
 <div class="corte__pie"><h4><label for="q-pierna">Pierna y encuentro<span class="sr">, en kilos</span></label></h4><div class="stepper"><button type="button" class="stepper__btn" data-k="pierna" data-dir="-1" aria-label="Quitar medio kilo de pierna y encuentro" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-pierna" data-k="pierna" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="pierna" data-dir="1" aria-label="Agregar medio kilo de pierna y encuentro"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
+</li>
+<li class="corte reveal" data-item="filete-pierna">
+<span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
+<img class="corte__foto" src="img/cortes/filete-pierna.webp" alt="Filetes de pierna de pollo sin hueso, en bandeja" width="600" height="450" loading="lazy" decoding="async">
+<div class="corte__pie"><div><h4><label for="q-filete-pierna">Filete de pierna<span class="sr">, en kilos</span></label></h4><p class="corte__desc">Pierna sin hueso</p></div><div class="stepper"><button type="button" class="stepper__btn" data-k="filete-pierna" data-dir="-1" aria-label="Quitar medio kilo de filete de pierna" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-filete-pierna" data-k="filete-pierna" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="filete-pierna" data-dir="1" aria-label="Agregar medio kilo de filete de pierna"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </li>
 <li class="corte reveal" data-item="alitas">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<img class="corte__foto" src="img/cortes/alitas.webp" alt="Alitas de pollo sobre hielo" width="600" height="450" loading="lazy" decoding="async">
+<img class="corte__foto" src="img/cortes/alitas.webp" alt="Alitas de pollo enteras, en bandeja" width="600" height="450" loading="lazy" decoding="async">
 <div class="corte__pie"><h4><label for="q-alitas">Alitas<span class="sr">, en kilos</span></label></h4><div class="stepper"><button type="button" class="stepper__btn" data-k="alitas" data-dir="-1" aria-label="Quitar medio kilo de alitas" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-alitas" data-k="alitas" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="alitas" data-dir="1" aria-label="Agregar medio kilo de alitas"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </li>
 <li class="corte reveal" data-item="menudencia">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
-<img class="corte__foto" src="img/cortes/menudencia.webp" alt="Menudencia de pollo: hígados y corazones" width="600" height="450" loading="lazy" decoding="async">
-<div class="corte__pie"><div><h4><label for="q-menudencia">Menudencia<span class="sr">, en kilos</span></label></h4><p class="corte__desc">Hígado, molleja, corazón y más</p></div><div class="stepper"><button type="button" class="stepper__btn" data-k="menudencia" data-dir="-1" aria-label="Quitar medio kilo de menudencia" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-menudencia" data-k="menudencia" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="menudencia" data-dir="1" aria-label="Agregar medio kilo de menudencia"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
+<img class="corte__foto" src="img/cortes/menudencia.webp" alt="Menudencia de pollo: mollejas, hígados, corazones y patitas" width="600" height="450" loading="lazy" decoding="async">
+<div class="corte__pie"><div><h4><label for="q-menudencia">Menudencia<span class="sr">, en kilos</span></label></h4><p class="corte__desc">Molleja, hígado, corazón y patitas</p></div><div class="stepper"><button type="button" class="stepper__btn" data-k="menudencia" data-dir="-1" aria-label="Quitar medio kilo de menudencia" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-menudencia" data-k="menudencia" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="menudencia" data-dir="1" aria-label="Agregar medio kilo de menudencia"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </li>
 <li class="corte reveal" data-item="espinazo">
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
@@ -850,7 +860,9 @@ body.con-barra .pie { padding-bottom: 120px; }
     { k: 'cuy', nombre: 'Cuy', unidad: 'unid.', paso: 1, pasoTxt: 'un cuy' },
     { k: 'pechuga', nombre: 'Pechuga', msg: 'Pechuga de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de pechuga' },
     { k: 'filete', nombre: 'Filete de pechuga', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de filete de pechuga' },
+    { k: 'milanesa', nombre: 'Milanesa', msg: 'Milanesa de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de milanesa' },
     { k: 'pierna', nombre: 'Pierna y encuentro', msg: 'Pierna y encuentro de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de pierna y encuentro' },
+    { k: 'filete-pierna', nombre: 'Filete de pierna', msg: 'Filete de pierna de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de filete de pierna' },
     { k: 'alitas', nombre: 'Alitas', msg: 'Alitas de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de alitas' },
     { k: 'menudencia', nombre: 'Menudencia', msg: 'Menudencia de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de menudencia' },
     { k: 'espinazo', nombre: 'Espinazo y súper', msg: 'Espinazo y súper (carcasa) de pollo', unidad: 'kg', paso: 0.5, pasoTxt: 'medio kilo de espinazo y súper' }
