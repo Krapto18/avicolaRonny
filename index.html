@@ -207,6 +207,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .card__foto { aspect-ratio: 3 / 2; background: var(--sand-2); color: var(--muted-2); }
 .card__badge { position: absolute; top: 12px; left: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 0.85rem; font-weight: 600; }
 .card__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
+.card .card__sello { margin-bottom: -8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-ink); }
 .card h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; }
 .card p { line-height: 1.6; color: var(--muted); }
 .card .card__uso { line-height: 1.5; font-size: 0.95rem; }
@@ -560,8 +561,9 @@ body.con-barra .pie { padding-bottom: 120px; }
 <span class="card__badge" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>En tu pedido</span>
 <div class="ph card__foto"><img src="img/productos/pato.webp" alt="Patos beneficiados sobre hielo" width="720" height="480" loading="lazy" decoding="async"></div>
 <div class="card__body">
+<p class="card__sello">Nuestro emblema</p>
 <h3>Pato</h3>
-<p>Beneficiado, para los platos de fiesta.</p>
+<p>Con el pato empezó la avícola. Beneficiado, para fiestas, reuniones y fechas especiales.</p>
 <ul class="chips" aria-label="Presentaciones"><li>Entero</li><li>Presas</li></ul>
 <p class="card__uso"><b>Para preparar:</b> arroz con pato, pato en ají.</p>
 <div class="card__pie"><label for="q-pato">Cantidad<span class="sr"> de pato en kilos</span></label><div class="stepper"><button type="button" class="stepper__btn" data-k="pato" data-dir="-1" aria-label="Quitar medio kilo de pato" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-pato" data-k="pato" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"><span class="stepper__unit" aria-hidden="true">kg</span><button type="button" class="stepper__btn" data-k="pato" data-dir="1" aria-label="Agregar medio kilo de pato"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
@@ -719,7 +721,8 @@ body.con-barra .pie { padding-bottom: 120px; }
 <div class="wrap split">
 <div class="nosotros__txt reveal">
 <h2 class="h2">Aquí te atiende la familia</h2>
-<p>Somos un negocio familiar que opera formalmente desde 2011 en los puestos 40 y 41 del Mercado Municipal de Abastos de Chancay. Tenemos amplia experiencia atendiendo a restaurantes, concesionarias, proveedurías y hogares, para todo tipo de compromisos.</p>
+<p>Empezamos vendiendo solo pato, el de las fiestas y reuniones en Chancay. Por eso está en nuestro logo.</p>
+<p>Hoy somos un negocio familiar que opera formalmente desde 2011 en los puestos 40 y 41 del Mercado Municipal de Abastos de Chancay. Tenemos amplia experiencia atendiendo a restaurantes, concesionarias, proveedurías y hogares, para todo tipo de compromisos.</p>
 <p>Te lo damos trozado, limpio y listo para cocinar. Cuidamos llevar a tu mesa productos frescos, de primera calidad, y darte el mejor servicio.</p>
 <p>Son las 4 de la mañana y el señor Arturo ya está en el puesto, atendiendo junto al equipo. Su esposa lleva la administración y recibe los pedidos. Escribas a quien escribas, te responde la familia.</p>
 <div class="stats">
