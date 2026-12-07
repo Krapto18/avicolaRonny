@@ -175,6 +175,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .navidad__media { position: relative; }
 .navidad__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); }
 .navidad__real { position: absolute; left: 20px; bottom: -24px; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 18px; background: #FFFFFF; color: var(--ink); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+.navidad__fotos { display: flex; gap: 6px; flex-shrink: 0; }
 .navidad__real img { width: 76px; height: 56px; object-fit: cover; border-radius: 12px; display: block; }
 .navidad__real b { display: block; font-size: 1rem; }
 .navidad__real span { font-size: 0.85rem; color: var(--muted); }
@@ -190,17 +191,18 @@ a[href^="tel:"] { white-space: nowrap; }
 .compromisos__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
 .compromisos__cta p { line-height: 1.5; color: var(--muted); }
 .compromisos .btn--wa { width: auto; }
-.negocio { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; padding: 24px 28px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; }
+.negocio { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-bottom: 32px; padding: 24px 28px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; }
 .negocio__txt { flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; }
 .negocio__txt h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
 .negocio__txt p { line-height: 1.5; color: var(--muted); }
 
 /* Cómo pedir */
-.pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
-.paso { background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-.paso__n { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; font-size: 1.25rem; margin-bottom: 6px; }
-.paso h3 { font-size: 1.2rem; font-weight: 600; }
-.paso p { line-height: 1.6; color: var(--muted); }
+.section--corta { padding-top: 64px; padding-bottom: 64px; }
+.pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 20px; }
+.paso { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px 14px 14px; display: flex; align-items: center; gap: 14px; }
+.paso__n { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--orange); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.paso p { line-height: 1.45; color: var(--muted); }
+.paso b { font-weight: 600; color: var(--ink); }
 
 /* Productos */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
@@ -361,6 +363,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 @media (max-width: 720px) {
   :root { --gutter: 16px; --header-h: 64px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
+  .section--corta { padding-top: 44px; padding-bottom: 44px; }
   .hero { padding-top: 40px; padding-bottom: 88px; }
   .hero__ctas .btn { flex: 1 1 100%; }
   .navidad { padding-top: 56px; padding-bottom: 64px; }
@@ -369,7 +372,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   .navidad__foto { aspect-ratio: 16 / 9; border-radius: 22px; }
   .navidad .btns .btn { flex: 1 1 100%; }
   .compromisos__cta .btn { flex: 1 1 100%; }
-  .negocio { padding: 20px; }
+  .negocio { padding: 20px; margin-bottom: 24px; }
   .negocio .btn { flex: 1 1 100%; }
   .top__logo img { height: 40px; }
   .section-head { margin-bottom: 28px; }
@@ -388,6 +391,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   .hero { padding-bottom: 56px; }
   .hero__badge { position: relative; left: auto; bottom: auto; width: fit-content; max-width: calc(100% - 24px); margin: -22px 12px 0; }
   .navidad__real { position: relative; left: auto; bottom: auto; width: fit-content; max-width: calc(100% - 24px); margin: -22px 12px 0; }
+  .navidad__real img { width: 64px; height: 48px; }
 }
 @media (max-width: 380px) {
   .corte__foto { width: 96px; }
@@ -515,7 +519,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </div>
 <div class="navidad__media reveal">
 <img class="navidad__foto" src="img/navidad/pavo-navideno-1200.webp" srcset="img/navidad/pavo-navideno-720.webp 720w, img/navidad/pavo-navideno-1200.webp 1200w" sizes="(min-width: 1248px) 572px, (min-width: 784px) 46vw, 100vw" alt="" width="1200" height="670" loading="lazy" decoding="async">
-<div class="navidad__real"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado sobre hielo" width="720" height="480" loading="lazy" decoding="async"><div><b>Así lo recibes</b><span>Beneficiado y limpio</span></div></div>
+<div class="navidad__real"><div class="navidad__fotos"><img src="img/productos/pavo.webp" alt="Pavo entero beneficiado sobre hielo" width="720" height="480" loading="lazy" decoding="async"><img src="img/productos/pato.webp" alt="Pato entero beneficiado, en bandeja con perejil" width="720" height="480" loading="lazy" decoding="async"></div><div><b>Pavo y pato</b><span>Así los recibes: beneficiados y limpios</span></div></div>
 </div>
 </div>
 </section>
@@ -541,16 +545,16 @@ body.con-barra .pie { padding-bottom: 120px; }
 })();
 </script>
 
-<section id="como-pedir" class="section">
+<section id="como-pedir" class="section section--corta">
 <div class="wrap">
 <div class="section-head reveal">
 <p class="eyebrow eyebrow--oscuro">Cómo pedir</p>
 <h2 class="h2">Pedir es así de fácil</h2>
 </div>
 <ol class="pasos">
-<li class="paso reveal"><span class="paso__n" aria-hidden="true">1</span><h3>Elige tus productos</h3><p>Suma la cantidad en cada producto o corte de pollo.</p></li>
-<li class="paso reveal"><span class="paso__n" aria-hidden="true">2</span><h3>Envíalo por WhatsApp</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo dale enviar.</p></li>
-<li class="paso reveal"><span class="paso__n" aria-hidden="true">3</span><h3>Confirmamos y despachamos</h3><p>Te confirmamos precio y hora. Pagas con Yape, Plin o transferencia.</p></li>
+<li class="paso reveal"><span class="paso__n" aria-hidden="true">1</span><p><b>Elige</b> tus productos y los kilos.</p></li>
+<li class="paso reveal"><span class="paso__n" aria-hidden="true">2</span><p><b>Envíalo por WhatsApp.</b> Tu pedido ya sale escrito.</p></li>
+<li class="paso reveal"><span class="paso__n" aria-hidden="true">3</span><p><b>Te confirmamos</b> precio y hora. Pagas con Yape, Plin o transferencia.</p></li>
 </ol>
 </div>
 </section>
@@ -662,7 +666,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <h4>Cuy</h4>
 <p>Beneficiado y listo para cocinar.</p>
 <ul class="chips" aria-label="Presentaciones"><li>Entero</li></ul>
-<p class="card__uso"><b>Para preparar:</b> cuy chactado, cuy frito.</p>
+<p class="card__uso"><b>Para preparar:</b> cuy frito, picante de cuy.</p>
 <div class="card__pie"><label for="q-cuy">Cantidad<span class="sr"> de cuyes</span></label><div class="stepper"><button type="button" class="stepper__btn" data-k="cuy" data-dir="-1" aria-label="Quitar un cuy" disabled><svg class="ico ico--sm" aria-hidden="true"><use href="#i-menos"></use></svg></button><input class="stepper__input" id="q-cuy" data-k="cuy" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><span class="stepper__unit" aria-hidden="true">unid.</span><button type="button" class="stepper__btn" data-k="cuy" data-dir="1" aria-label="Agregar un cuy"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mas"></use></svg></button></div></div>
 </div>
 </article>
@@ -689,19 +693,19 @@ body.con-barra .pie { padding-bottom: 120px; }
 <h2 id="compromisos-h" class="h2">¿Tienes un compromiso?</h2>
 <p class="lead">Te damos opciones. Aquí lo tenemos y te lo entregamos trozado y limpio, listo para que lo cocines.</p>
 </div>
+<div class="negocio reveal">
+<div class="feat__icon"><svg class="ico" aria-hidden="true"><use href="#i-tienda"></use></svg></div>
+<div class="negocio__txt"><h3>¿Tienes restaurante, concesionaria o proveeduría?</h3><p>Acá te seleccionamos los promedios que necesitas. Dinos el peso, te lo separamos y te lo entregamos trozado, limpio y listo para tu cocina.</p></div>
+<a class="btn btn--outline" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20cotizar%20para%20mi%20negocio%20(desde%20la%20web).%0ANegocio%2C%20productos%20y%20pesos%20que%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar para mi negocio</a>
+</div>
 <ul class="platos">
 <li class="plato reveal"><img src="img/productos/pato.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Arroz con pato o pato en ají</h3><p>Pato trozado y limpio, al tamaño de tu olla.</p></div></li>
-<li class="plato reveal"><img src="img/productos/pollo.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Parrilla o pollo al cilindro</h3><p>Pollo entero, beneficiado y limpio, listo para la parrilla o el cilindro.</p></div></li>
-<li class="plato reveal"><img src="img/productos/cuy.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Cuy chactado</h3><p>Cuy beneficiado y limpio, listo para chactar.</p></div></li>
+<li class="plato reveal"><img src="img/productos/pollo.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Parrilla o pollo al cilindro</h3><p>Pollo entero cortado en cuartos para el cilindro, o fileteado para la parrilla.</p></div></li>
+<li class="plato reveal"><img src="img/productos/cuy.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><div class="plato__body"><h3>Cuy frito o picante de cuy</h3><p>Cuy beneficiado y limpio, listo para freír o para tu picante.</p></div></li>
 </ul>
 <div class="compromisos__cta reveal">
 <a class="btn btn--wa" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20tengo%20un%20compromiso%20y%20quiero%20cotizar%20(desde%20la%20web).%0APlato%2C%20n%C3%BAmero%20de%20personas%20y%20fecha%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar mi compromiso</a>
 <p>Dinos el plato, para cuántas personas y la fecha.</p>
-</div>
-<div class="negocio reveal">
-<div class="feat__icon"><svg class="ico" aria-hidden="true"><use href="#i-tienda"></use></svg></div>
-<div class="negocio__txt"><h3>¿Tienes restaurante, concesionaria o proveeduría?</h3><p>Te abastecemos con pedidos a la medida de tu negocio.</p></div>
-<a class="btn btn--outline" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20quiero%20cotizar%20para%20mi%20negocio%20(desde%20la%20web).%0ANegocio%20y%20productos%20que%20necesito%3A%20" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Cotizar para mi negocio</a>
 </div>
 </div>
 </section>
