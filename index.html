@@ -256,8 +256,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .order { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; align-items: start; }
 .order__col { background: #FFFFFF; border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px; }
 .order__h { font-family: var(--display); font-weight: 700; font-size: 1.35rem; padding: 0; }
-.order fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.order legend.order__h { margin-bottom: 14px; }
 .resumen:focus { outline: none; }
 .resumen__vacio { padding: 16px 18px; border-radius: 14px; background: var(--sand); color: var(--muted); line-height: 1.6; }
 .resumen__vacio a { font-weight: 600; color: var(--ink); }
@@ -275,15 +273,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .field .opcional { font-weight: 400; color: var(--muted-2); }
 .input { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1.5px solid var(--field); border-radius: 12px; background: #FFFFFF; color: var(--ink); min-height: 48px; width: 100%; }
 textarea.input { min-height: 88px; line-height: 1.5; resize: vertical; }
-.input[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
-.opts { display: flex; flex-wrap: wrap; gap: 10px; }
-.opt { position: relative; }
-.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.opt span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--field); background: #FFFFFF; color: var(--ink); font-weight: 600; font-size: 0.95rem; cursor: pointer; }
-.opt span .ico { display: none; }
-.opt input:checked + span { background: var(--carbon); border-color: var(--carbon); color: #FFFFFF; padding-left: 14px; }
-.opt input:checked + span .ico { display: block; }
-.opt input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 3px; }
 .hint { font-size: 0.95rem; color: var(--muted-2); text-align: center; margin-top: -10px; }
 .hint.is-alerta { color: var(--error); font-weight: 600; }
 .estado { font-size: 0.95rem; line-height: 1.5; color: var(--carbon); background: var(--sand); border-radius: 12px; padding: 12px 16px; margin-top: -8px; }
@@ -345,6 +334,7 @@ textarea.input { min-height: 88px; line-height: 1.5; resize: vertical; }
 .barra__txt b { font-size: 1rem; }
 .barra__det { font-size: 0.875rem; color: #CFCFCF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra .btn { flex-shrink: 0; }
+.barra .btn--wa { width: auto; min-height: 44px; padding: 10px 18px; gap: 8px; font-size: 1rem; }
 @keyframes subir { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
 body.con-barra .pie { padding-bottom: 120px; }
 
@@ -381,6 +371,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   .pie__base { padding-bottom: 72px; }
 }
 @media (max-width: 600px) {
+  .barra__extra { display: none; }
   .grupo { margin-top: 48px; }
   .corte.corte--extra { padding: 22px 20px; }
   .cortes__grid { grid-template-columns: 1fr; gap: 12px; }
@@ -553,7 +544,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 </div>
 <ol class="pasos">
 <li class="paso reveal"><span class="paso__n" aria-hidden="true">1</span><p><b>Elige</b> tus productos y los kilos.</p></li>
-<li class="paso reveal"><span class="paso__n" aria-hidden="true">2</span><p><b>Envíalo por WhatsApp.</b> Tu pedido ya sale escrito.</p></li>
+<li class="paso reveal"><span class="paso__n" aria-hidden="true">2</span><p><b>Envíalo por WhatsApp</b> con tu dirección. Tu pedido ya sale escrito.</p></li>
 <li class="paso reveal"><span class="paso__n" aria-hidden="true">3</span><p><b>Te confirmamos</b> precio y hora. Pagas con Yape, Plin o transferencia.</p></li>
 </ol>
 </div>
@@ -714,7 +705,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 <div class="wrap">
 <div class="section-head reveal">
 <h2 class="h2">Tu pedido</h2>
-<p class="lead">Revisa lo que elegiste, dinos cómo lo recibes y envíalo por WhatsApp.</p>
+<p class="lead">Revisa lo que elegiste y envíalo por WhatsApp. Ahí nos dices tu dirección o si lo recoges en el mercado.</p>
 </div>
 <div id="repetir" class="repetir" hidden>
 <p><b>¿Lo mismo de la última vez?</b><br><span id="repetir-det"></span></p>
@@ -724,19 +715,9 @@ body.con-barra .pie { padding-bottom: 120px; }
 <div class="order__col">
 <h3 class="order__h">Productos</h3>
 <div id="resumen" class="resumen" tabindex="-1"></div>
-<div class="field"><label for="f-detalle">Otros cortes o indicaciones <span class="opcional">(opcional)</span></label><textarea class="input" id="f-detalle" rows="3" placeholder="Ej.: pollo entero cortado en 8"></textarea></div>
 </div>
 <div class="order__col">
-<fieldset>
-<legend class="order__h">Entrega</legend>
-<div class="opts">
-<label class="opt"><input type="radio" name="entrega" value="chancay" data-label="Envío a Chancay" checked><span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Envío a Chancay</span></label>
-<label class="opt"><input type="radio" name="entrega" value="huaral" data-label="Envío a Huaral"><span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Envío a Huaral</span></label>
-<label class="opt"><input type="radio" name="entrega" value="recojo" data-label="Recojo en el mercado"><span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-check"></use></svg>Recojo en el mercado</span></label>
-</div>
-</fieldset>
-<div id="campo-dir" class="field"><label for="f-dir">Dirección de entrega</label><input class="input" id="f-dir" type="text" autocomplete="street-address" aria-required="true" aria-describedby="hint-pedido"></div>
-<div class="field"><label for="f-nombre">Nombre o negocio <span class="opcional">(opcional)</span></label><input class="input" id="f-nombre" type="text" autocomplete="name"></div>
+<div class="field"><label for="f-detalle">Otros cortes o indicaciones <span class="opcional">(opcional)</span></label><textarea class="input" id="f-detalle" rows="3" placeholder="Ej.: pollo entero cortado en 8"></textarea></div>
 <a id="btn-enviar" class="btn btn--wa" href="https://wa.me/51924046986" target="_blank" rel="noopener" aria-describedby="hint-pedido"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg>Enviar pedido por WhatsApp</a>
 <p id="hint-pedido" class="hint" aria-live="polite"></p>
 <p id="estado-pedido" class="estado" role="status"></p>
@@ -836,7 +817,7 @@ body.con-barra .pie { padding-bottom: 120px; }
 
 <div id="barra" class="barra" hidden>
 <p class="barra__txt"><b id="barra-n"></b><span id="barra-det" class="barra__det"></span></p>
-<a class="btn btn--primary btn--sm" href="#pedido">Continuar<svg class="ico ico--sm" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+<a id="barra-enviar" class="btn btn--wa btn--sm" href="https://wa.me/51924046986" target="_blank" rel="noopener" aria-label="Enviar pedido por WhatsApp"><svg class="ico ico--sm" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg><span>Enviar<span class="barra__extra"> por WhatsApp</span></span></a>
 </div>
 
 <a id="wa-float" class="wa-float" href="https://wa.me/51924046986?text=Hola%20Av%C3%ADcola%20Ronny%2C%20tengo%20una%20consulta." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-wa"></use></svg></a>
@@ -881,7 +862,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   P.forEach(function (p) { cant[p.k] = 0; });
   var ICO = function (id) { return '<svg class="ico ico--sm" aria-hidden="true"><use href="#' + id + '"></use></svg>'; };
 
-  var btn = $('btn-enviar'), hint = $('hint-pedido'), estado = $('estado-pedido'), dir = $('f-dir');
+  var btn = $('btn-enviar'), barraBtn = $('barra-enviar'), hint = $('hint-pedido'), estado = $('estado-pedido');
   if ($('navidad').getAttribute('data-fase-actual') === 'separar') $('f-detalle').placeholder = 'Ej.: pollo entero cortado en 8, o pavo para el 24 en la mañana';
   var barra = $('barra'), flotante = $('wa-float'), resumen = $('resumen');
   var intento = false, pedidoVisible = false, ctasVisibles = false;
@@ -943,7 +924,7 @@ body.con-barra .pie { padding-bottom: 120px; }
     var sel = foco && foco.dataset.k ? '[data-k="' + foco.dataset.k + '"]' + (foco.hasAttribute('data-quitar') ? '[data-quitar]' : '[data-dir="' + foco.dataset.dir + '"]') : null;
     var lista = elegidos();
     resumen.innerHTML = !lista.length
-      ? '<p class="resumen__vacio">Aún no agregas productos. <a href="#productos">Elegir productos</a> o escribe tu pedido abajo.</p>'
+      ? '<p class="resumen__vacio">Aún no agregas productos. <a href="#productos">Elegir productos</a> o escribe tu pedido en «Otros cortes o indicaciones».</p>'
       : '<ul class="resumen__lista">' + lista.map(function (p) {
           return '<li><span class="resumen__nombre">' + p.nombre + '</span>' +
             '<span class="mini"><button type="button" class="mini__btn" data-k="' + p.k + '" data-dir="-1" aria-label="Quitar ' + p.pasoTxt + '">' + ICO('i-menos') + '</button>' +
@@ -953,7 +934,7 @@ body.con-barra .pie { padding-bottom: 120px; }
         }).join('') + '</ul>';
     if (foco && !resumen.contains(document.activeElement)) {
       var nuevo = sel && resumen.querySelector(sel);
-      (nuevo || resumen).focus();
+      (nuevo || resumen).focus({ preventScroll: true });
     }
   }
 
@@ -972,31 +953,23 @@ body.con-barra .pie { padding-bottom: 120px; }
   function actualizar() {
     pintarTarjetas();
     pintarResumen();
-    var entrega = document.querySelector('input[name="entrega"]:checked');
-    var envio = entrega.value !== 'recojo';
-    $('campo-dir').hidden = !envio;
-
     var lista = elegidos(), detalle = val('f-detalle');
     var lineas = ['Hola Avícola Ronny, quiero hacer un pedido (desde la web):'];
     lista.forEach(function (p) { lineas.push('- ' + (p.msg || p.nombre) + ': ' + fmt(cant[p.k]) + ' ' + p.unidad); });
     if (detalle) lineas.push('Detalle: ' + detalle);
-    lineas.push('Entrega: ' + entrega.dataset.label);
-    if (envio && val('f-dir')) lineas.push('Dirección: ' + val('f-dir'));
-    if (val('f-nombre')) lineas.push('Nombre: ' + val('f-nombre'));
+    // La dirección la escribe el cliente en WhatsApp, antes de enviar
+    lineas.push('Dirección de entrega (o recojo en el mercado): ');
 
-    var hay = lista.length > 0 || !!detalle;
-    var faltaDir = envio && !val('f-dir');
-    var listo = hay && !faltaDir;
-    var aviso = !hay ? 'Agrega al menos un producto o escribe tu pedido en «Detalle».' : faltaDir ? 'Escribe la dirección de entrega para continuar.' : '';
+    var listo = lista.length > 0 || !!detalle;
+    var aviso = listo ? '' : 'Agrega al menos un producto o escribe tu pedido en «Otros cortes o indicaciones».';
 
-    btn.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(lineas.join('\n'));
+    btn.href = barraBtn.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(lineas.join('\n'));
     btn.setAttribute('aria-disabled', listo ? 'false' : 'true');
     if (hint.textContent !== aviso) hint.textContent = aviso;
     hint.hidden = listo;
     hint.classList.toggle('is-alerta', intento && !listo);
-    dir.setAttribute('aria-invalid', intento && faltaDir ? 'true' : 'false');
     pintarBarra();
-    return { listo: listo, hay: hay };
+    return { listo: listo };
   }
 
   document.addEventListener('click', function (e) {
@@ -1023,12 +996,15 @@ body.con-barra .pie { padding-bottom: 120px; }
       e.preventDefault();
       intento = true;
       actualizar();
-      irA(r.hay ? dir : resumen.querySelector('a'));
+      irA(resumen.querySelector('a'));
       return;
     }
     guardarUltimo();
     estado.innerHTML = 'Abrimos WhatsApp con tu pedido. Si no se abrió, escríbenos al <a href="tel:+51924046986">924 046 986</a>.';
   });
+
+  // Desde la barra de abajo se envía directo, sin pasar por el formulario
+  barraBtn.addEventListener('click', function () { actualizar(); guardarUltimo(); });
 
   document.querySelectorAll('[data-ir]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); irA($(a.dataset.ir)); });
@@ -1050,10 +1026,7 @@ body.con-barra .pie { padding-bottom: 120px; }
   // Repetir el último pedido (solo se guarda en este dispositivo)
   function guardarUltimo() {
     try {
-      localStorage.setItem(LS, JSON.stringify({
-        cant: cant, detalle: val('f-detalle'), dir: val('f-dir'), nombre: val('f-nombre'),
-        entrega: document.querySelector('input[name="entrega"]:checked').value, fecha: Date.now()
-      }));
+      localStorage.setItem(LS, JSON.stringify({ cant: cant, detalle: val('f-detalle'), fecha: Date.now() }));
     } catch (e) {}
   }
   var ultimo = null;
@@ -1068,10 +1041,6 @@ body.con-barra .pie { padding-bottom: 120px; }
       $('btn-repetir').addEventListener('click', function () {
         P.forEach(function (p) { cant[p.k] = Math.max(0, Number(ultimo.cant[p.k]) || 0); $('q-' + p.k).value = cant[p.k] ? fmt(cant[p.k]) : ''; });
         $('f-detalle').value = ultimo.detalle || '';
-        $('f-dir').value = ultimo.dir || '';
-        $('f-nombre').value = ultimo.nombre || '';
-        var radio = document.querySelector('input[name="entrega"][value="' + ultimo.entrega + '"]');
-        if (radio) radio.checked = true;
         $('repetir').hidden = true;
         actualizar();
         resumen.focus();
